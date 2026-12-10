@@ -70,7 +70,7 @@ def gemini_body(kw):
         "systemInstruction": {"parts": [{"text": kw["system"]}]},
         "contents": _contents(kw["messages"]),
         "generationConfig": {"temperature": 0.3, "maxOutputTokens": max(1024, min(int(kw.get("max_tokens", 2048)), 4096)),
-                             "thinkingConfig": {"thinkingLevel": "low"}},
+                             "thinkingConfig": {"thinkingLevel": os.environ.get("GEMINI_THINKING", "low")}},
     }
 
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PolicyNest Agent Onboarding</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: product bar, a dotted workflow canvas of connected step nodes, then one working area (main panel + contextual side panel). */
 :root{
@@ -15,13 +15,14 @@
   --ok:#1c7c4c; --ok-soft:#e4f4e9; --info:#a2610a; --info-soft:#fdf1d8; --bad:#b3372b; --bad-ink:#b3261e; --bad-soft:#fbe6e3;
   --shadow:0 1px 2px rgba(74,48,20,.05),0 12px 30px -16px rgba(74,48,20,.22);
   color-scheme:light;
-  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Manrope","Segoe UI",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --display:"Sora","Noto Sans Devanagari","Segoe UI",system-ui,sans-serif; --body:"DM Sans","Noto Sans Devanagari","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
   --r:14px;
 }
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"ss01","cv11"}
+[lang="hi"],:lang(hi){line-height:1.7}
 h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.015em}
 h1{font-size:1.5rem;font-weight:600} h2{font-size:1.08rem;font-weight:600} h3{font-size:.98rem;font-weight:600}
 p{margin:0} button,input,select{font:inherit;color:inherit}
@@ -284,7 +285,7 @@ td .pill{margin-top:4px}
   --ok:#17753f; --ok-soft:#e1f5e8; --info:#8a5a10; --info-soft:#fdf2d8; --bad:#e5484d; --bad-ink:#b3261e; --bad-soft:#fde7e7;
   --shadow:0 1px 2px rgba(20,20,20,.04),0 10px 30px -18px rgba(20,20,20,.18);
   --r:26px; --hero:linear-gradient(135deg,#ff8a3d,#ff6b1a); --glass:rgba(236,238,241,.82);
-  --display:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif; --body:"Manrope","Segoe UI",system-ui,sans-serif;
+  --display:"Sora","Noto Sans Devanagari","Segoe UI",system-ui,sans-serif; --body:"DM Sans","Noto Sans Devanagari","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
 }
 html[data-theme="dark"]{
@@ -366,7 +367,7 @@ html[data-theme="dark"] .box.ink{background:#2a2540;color:#f3f3f6;border-color:t
 /* Document tiles */
 .dtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .dtile{border-radius:18px;background:var(--sunken);padding:12px;display:flex;gap:10px;align-items:center;min-width:0;position:relative;color:var(--ink)}
-.dtile .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;font-family:var(--mono);font-size:.6rem;font-weight:700;color:#141414}
+.dtile .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;font-family:var(--mono);font-size:.68rem;font-weight:700;color:#141414}
 .dtile b{font-size:.9rem;display:block;line-height:1.25;overflow-wrap:anywhere} .dtile small{font-size:.78rem;color:var(--ink);opacity:.75;display:block;line-height:1.3;font-weight:600}
 .dtile .badge{position:absolute;top:-4px;left:34px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;font-size:.62rem;font-weight:800;color:#141414;padding:0 4px;border:2px solid var(--surface)}
 .c-PAN{background:var(--brand-soft)} .c-AADHAAR_FRONT,.c-AADHAAR_BACK{background:var(--lav-soft)} .c-CLASS10{background:var(--accent-soft)} .c-BANK{background:var(--sky-soft)} .c-SELFIE{background:var(--info-soft)}
@@ -386,7 +387,7 @@ html[data-theme="dark"] .dtile{color:var(--ink)}
 .dmap{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 12px;align-items:center}
 .dmap .lb{font-size:.8rem;color:var(--ink);opacity:.8;font-weight:700;line-height:1.2}
 .dmap .dots{display:flex;gap:6px;flex-wrap:wrap}
-.dmap .d{width:26px;height:26px;border-radius:50%;border:1.5px dashed var(--dot);display:grid;place-items:center;font-size:.6rem;font-weight:800}
+.dmap .d{width:26px;height:26px;border-radius:50%;border:1.5px dashed var(--dot);display:grid;place-items:center;font-size:.68rem;font-weight:800}
 .dmap .d.PASS{background:var(--ok-soft);border:0;color:var(--ok)} .dmap .d.INFO{background:var(--info-soft);border:0;color:var(--info)} .dmap .d.FIX{background:var(--bad);border:0;color:#141414} .dmap .d.HUMAN{background:var(--lav);border:0;color:#141414} .dmap .d.REJECT{background:var(--night);border:0;color:var(--night-ink)}
 .legend2{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);font-weight:700}
 .legend2 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
@@ -481,6 +482,35 @@ html[data-theme="dark"] .hbar .tr i{background:var(--accent)}
 .fbar button{font:inherit;font-size:.84rem;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
 .fbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body.focus .nav,body.focus .top{display:none} body.focus .shell{grid-template-columns:minmax(0,1fr)} body.focus .main{margin:0;max-width:none}
+.intro2{gap:22px}
+.intro2 .ihero{display:flex;flex-direction:column;gap:10px}
+.intro2 .ipill{align-self:flex-start;background:var(--brand-soft);color:var(--ink);font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.intro2 .ichips{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.intro2 .ichips li{background:var(--sunken);border-radius:999px;padding:8px 16px;font-size:.92rem;color:var(--muted)}
+.intro2 .ichips b{font-family:var(--display);color:var(--ink);font-size:1.05rem;margin-right:2px}
+.intro2 .isec{display:flex;flex-direction:column;gap:10px}
+.intro2 .isec h2{font-size:1.15rem}
+.intro2 .dgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.intro2 .dg details{background:var(--sunken);border-radius:18px;border:1.5px solid transparent;transition:border-color .2s}
+.intro2 .dg details[open]{border-color:var(--brand);background:var(--surface)}
+.intro2 .dg summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;min-height:44px}
+.intro2 .dg summary::-webkit-details-marker{display:none}
+.intro2 .dg .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;font-family:var(--mono);font-size:.72rem;font-weight:700;color:#141414}
+.intro2 .dg summary b{font-family:var(--display);font-size:.95rem;line-height:1.25;flex:1}
+.intro2 .dg .more{font-size:.75rem;color:var(--muted)}
+.intro2 .dg details[open] .more{visibility:hidden}
+.intro2 .dgb{padding:0 14px 14px 66px;display:flex;flex-direction:column;gap:6px;font-size:.86rem;color:var(--muted)}
+.intro2 .dgb .warn{color:var(--bad-ink)}
+.intro2 .itips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.intro2 .itips li{display:flex;align-items:center;gap:8px;background:var(--sunken);border-radius:14px;padding:10px 16px;font-weight:600;font-size:.92rem}
+.intro2 .itips span{font-size:1.1rem;color:var(--brand)}
+.intro2 .iflow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;counter-reset:none}
+.intro2 .iflow li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.84rem;font-weight:600;position:relative}
+.intro2 .iflow li i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-family:var(--display);font-weight:700;z-index:1}
+.intro2 .iflow li:first-child i{background:var(--brand);color:#141414}
+.intro2 .iflow li:not(:last-child)::after{content:"";position:absolute;top:17px;left:calc(50% + 20px);right:calc(-50% + 20px);height:2px;background:var(--line)}
+.intro2 .isave{background:var(--sunken);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+@media (max-width:640px){.intro2 .iflow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.intro2 .iflow li:nth-child(3)::after{display:none}}
 .intro .need2{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none;margin:0;padding:0}
 .intro .need2 li{background:var(--sunken);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .intro .need2 li b{font-family:var(--display)} .intro .need2 li span{font-size:.86rem;color:var(--muted)}
@@ -591,6 +621,18 @@ label:has(+ input[type=file]:focus-visible){outline:3px solid var(--ink);outline
 @media (max-width:900px){.iconbtn,#savestate .btn,.nacts .btn,.syncnote .btn{min-height:44px}.iconbtn{min-width:44px}}
 .sv{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);font-weight:600}
 .sv.failed,.sv.offline{color:var(--bad-ink)} .sv.saved svg{color:var(--ok)}
+/* Top bar v2: each piece of status is a coloured pill, so the state reads at a glance. */
+.tb-2{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:8px 10px 8px 14px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.tb-ref .muted{font-weight:600}
+#tb-refv{background:var(--brand-soft);color:var(--ink);padding:3px 10px;border-radius:8px;font-weight:700;letter-spacing:.05em;font-size:.86rem}
+.vchip{padding:4px 11px;font-size:.76rem}
+.vchip.no{background:var(--info-soft);color:var(--info);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--info) 35%,transparent)}
+.stbadge{padding:5px 14px;font-size:.84rem;letter-spacing:.01em}
+.tone-neutral{background:var(--lav-soft,var(--sunken));color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--lav,var(--line))}
+.sv{padding:5px 12px;border-radius:999px;background:var(--info-soft);color:var(--info);font-size:.8rem;font-weight:700}
+.sv.saved{background:var(--ok-soft);color:var(--ok)}
+.sv.failed,.sv.offline{background:var(--bad-soft)}
+#rolechip{background:var(--lav-soft,var(--sunken));color:var(--ink);box-shadow:inset 0 0 0 1px var(--lav,var(--line));font-weight:700}
 .langsw{display:inline-flex;background:var(--surface);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
 .langsw button{border:0;background:none;border-radius:999px;min-height:34px;min-width:44px;padding:0 12px;font-weight:700;font-size:.8rem;cursor:pointer;color:var(--ink)}
 .langsw button[aria-pressed="true"]{background:var(--night);color:var(--night-ink)}
@@ -933,7 +975,7 @@ kbd{font-family:var(--mono);font-size:.75rem;border:1px solid currentColor;borde
   <p class="cp-foot cp-status" id="guide-status" role="status"></p>
   <div class="cp-chips cp-quick" id="cp-quick" role="group" aria-label="Suggested questions" data-ta="cp.quick"></div>
   <form id="cp-form" autocomplete="off"><label class="sr-only" for="cp-q" data-t="cp.label">Ask a question</label><input id="cp-q" maxlength="600" placeholder="Ask about your documents or the steps" data-tp="cp.ph" enterkeyhint="send"><button class="btn sm pri" type="submit" data-t="cp.send">Send</button></form>
-  <div class="cp-chips cp-tools"><button type="button" id="guide-next" data-t="cp.g.next">Show next action</button><button type="button" id="guide-read" data-t="cp.g.read">Read guidance</button><button type="button" id="guide-stop" data-t="cp.g.stop">Stop voice</button><button type="button" id="guide-mic" data-t="cp.g.mic">Ask by voice</button><select id="guide-lang" aria-label="Voice language"><option value="en-IN">English voice</option><option value="hi-IN">Hindi voice</option></select><button type="button" id="guide-appeal" data-t="cp.g.appeal">Ask a human reviewer</button><button type="button" id="guide-helped" data-t="cp.g.helped">This helped resolve my question</button></div>
+  <div class="cp-chips cp-tools"><button type="button" id="guide-next" data-t="cp.g.next">Show next action</button><button type="button" id="guide-read" data-t="cp.g.read">Read guidance</button><button type="button" id="guide-stop" data-t="cp.g.stop">Stop voice</button><button type="button" id="guide-mic" data-t="cp.g.mic">Ask by voice</button><select id="guide-lang" aria-label="Voice language"><option value="en-IN">English voice and replies</option><option value="hi-IN">हिंदी आवाज़ और जवाब (Hindi)</option></select><button type="button" id="guide-appeal" data-t="cp.g.appeal">Ask a human reviewer</button><button type="button" id="guide-helped" data-t="cp.g.helped">This helped resolve my question</button></div>
   <p class="cp-foot" id="cp-foot" data-t="cp.foot">Answers use the PolicyNest rulebook and your progress on this page. The Copilot cannot approve or reject you. Never type your full PAN, Aadhaar or account number here.</p>
 </aside>
 <dialog id="camdlg" aria-labelledby="cam-h" aria-describedby="cam-lead"><div class="mbox"><h2 id="cam-h" data-t="cam.h">Check your camera</h2><p id="cam-lead" data-t="cam.lead">See that your camera works before you take photos.</p><video id="cam-v" autoplay muted playsinline data-ta="cam.preview" aria-label="Camera preview"></video><p id="cam-st" role="status" aria-live="polite"></p><p id="cam-help" class="small"></p><div class="actions"><button class="btn" type="button" data-act="cam-retry" data-t="cam.retry">Retry</button><button class="btn" type="button" data-act="cam-upload" data-t="cam.upload">Upload photos instead</button><button class="btn pri" type="button" data-act="cam-cont" data-t="cam.cont">Continue</button></div></div></dialog>
@@ -3501,16 +3543,21 @@ var DOC_GUIDE=[
  ["Cancelled cheque or bank statement","For a savings or current account in your own name. Joint accounts only if you are the first holder.","A parent's or spouse's account is never accepted."],
  ["Selfie","A clear photo of your face in daylight, facing the camera.","Asked again if it does not match the photo on your PAN card."]];
 function stepIntro(){
-  return '<div class="panel intro"><div class="head"><span class="small muted">'+TE("intro.pre")+'</span><h1>'+TE("intro.h1")+'</h1><p>'+TE("intro.lead")+'</p></div>'+
-  '<h2>'+TE("intro.keep")+'</h2><ul class="need2">'+DOC_GUIDE.map(function(g,i){return '<li><b>'+TE("dg."+i+".0")+'</b><span>'+TE("dg."+i+".1")+'</span><em>'+TE("dg."+i+".2")+'</em></li>'}).join("")+'</ul>'+
-  '<div class="obs"><b>Good photos pass first time</b><span>Use the original document, not a photocopy (a photocopy is accepted only for the bank document). Daylight, all four corners in the frame, no glare or fingers over the text. JPG, PNG or PDF. Rulebook §4.1.</span></div>'+
-  '<h2>How it works</h2><ol class="steps"><li><b>Your details</b>: four short pages, typed exactly as on your PAN card.</li><li><b>Documents</b>: one at a time. Each is read on your device the moment you add it, and you see at once whether it is fine and, if not, exactly how to fix it.</li><li><b>Verification</b>: every document is checked against your PAN and the rulebook. If anything is missing you get one message that lists all of it.</li><li><b>Training</b>: 15 hours, required by IRDAI before the exam.</li><li><b>Exam</b>: pass mark 50%. A retake opens 24 hours after a failed attempt.</li><li><b>Certificate</b>: your POSP code.</li></ol>'+
-  '<div class="obs"><b>'+TE("intro.time.h")+'</b><span>'+TE("intro.time.b")+'</span></div>'+
-  '<div class="obs"><b>What is saved on this device, and for how long</b><span>Only if you tick the box below: what you type, and what is read from your documents (Aadhaar last four digits only). Never saved: document images or the full text read from them. Kept up to 30 days; 14 days once a follow-up message is open. You can delete it from the resume screen.</span></div>'+
-  '<div class="fld full"><label class="consent" for="f-save"><input id="f-save" type="checkbox"'+(S.saveOK?" checked":"")+'><span>Save my progress on this device so I can resume later, as described above. I can delete it any time.</span></label></div>'+
-  '<div class="obs"><b>Language</b><span>Messages to you come in English or Hindi. The screens are in English.</span></div>'+
-  '<div class="obs"><b>Shared device</b><span>On a shared phone or computer, leave saving off.</span></div>'+vgOffer()+
-  '<div class="actions"><span class="small muted">Questions at any point? Tap <b>Ask Copilot</b>.</span><button class="btn pri" type="button" data-act="begin">'+TE("intro.start")+'</button></div></div>';
+  var hi=LANG==="hi"; function L(en,h){ return hi?h:en; }
+  var ICON=[["PAN","#FF6B1A"],["AF","#B8A6FF"],["AB","#B8A6FF"],["10","#D4FF3A"],["₹","#8EC5FF"],["☺","#FFC870"]];
+  var tiles=DOC_GUIDE.map(function(g,i){ return '<li class="dg"><details><summary><span class="ic" style="background:'+ICON[i][1]+'" aria-hidden="true">'+ICON[i][0]+'</span><b>'+TE("dg."+i+".0")+'</b><span class="more">'+L("Tips","सुझाव")+'</span></summary><div class="dgb"><p>'+TE("dg."+i+".1")+'</p><p class="warn">'+TE("dg."+i+".2")+'</p></div></details></li>'; }).join("");
+  var tips=[["☀",L("Daylight","दिन की रोशनी")],["⬚",L("All 4 corners","चारों कोने")],["✦",L("No glare","चमक नहीं")],["◉",L("The original","असली दस्तावेज़")]].map(function(t){ return '<li><span aria-hidden="true">'+t[0]+'</span>'+t[1]+'</li>'; }).join("");
+  var flow=["stage.details","stage.documents","stage.verification","stage.training","stage.exam","stage.certificate"].map(function(k,i){ return '<li><i>'+(i+1)+'</i><span>'+TE(k)+'</span></li>'; }).join("");
+  return '<div class="panel intro intro2">'+
+  '<div class="ihero"><span class="ipill">'+TE("intro.pre")+'</span><h1>'+TE("intro.h1")+'</h1>'+
+   '<ul class="ichips"><li><b>~30</b> '+L("minutes","मिनट")+'</li><li><b>6</b> '+L("documents","दस्तावेज़")+'</li><li><b>1</b> '+L("message if anything needs fixing","संदेश, अगर कुछ ठीक करना हो")+'</li></ul></div>'+
+  '<section class="isec"><h2>'+TE("intro.keep")+'</h2><p class="small muted">'+L("Tap a document for tips.","सुझाव के लिए किसी दस्तावेज़ पर टैप करें।")+'</p><ul class="dgrid">'+tiles+'</ul></section>'+
+  '<section class="isec"><h2>'+L("For photos that pass first time","पहली बार में सही फ़ोटो के लिए")+'</h2><ul class="itips">'+tips+'</ul></section>'+
+  '<section class="isec"><h2>'+L("Your journey","आपकी यात्रा")+'</h2><ol class="iflow">'+flow+'</ol></section>'+
+  '<div class="isave"><div class="fld full"><label class="consent" for="f-save"><input id="f-save" type="checkbox"'+(S.saveOK?" checked":"")+'><span>'+L("Save my progress on this device so I can come back later.","मेरी प्रगति इस डिवाइस पर सेव करें ताकि मैं बाद में लौट सकूँ।")+'</span></label></div>'+
+   '<details class="dd"><summary>'+L("What is saved, and for how long","क्या सेव होता है, और कब तक")+'</summary><div class="ddb"><p>Only if you tick the box: what you type, and what is read from your documents (Aadhaar last four digits only). Never saved: document images or the full text read from them. Kept up to 30 days; 14 days once a follow-up message is open. You can delete it from the resume screen.</p><p>On a shared phone or computer, leave saving off.</p><p>'+TE("intro.time.h")+': '+TE("intro.time.b")+'</p></div></details></div>'+
+  vgOffer()+
+  '<div class="actions"><span class="small muted">'+L("Questions? Tap <b>Ask Copilot</b>.","सवाल? <b>Ask Copilot</b> दबाएँ।")+'</span><button class="btn pri" type="button" data-act="begin">'+TE("intro.start")+'</button></div></div>';
 }
 function stepResume(){
   var n=accepted(),pg=S.step===0?"Your details, page "+(S.dpage+1)+" of "+DPAGES.length:n+" of 6 documents verified";
@@ -3778,7 +3825,12 @@ var COPILOT_URL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://loc
 var CP={log:[],kb:null,idf:null,llm:null,busy:false,seen:{},idleT:null};
 function cpOpen(on,focusQuestion){ var p=$("cp"),f=$("cp-fab");clearTimeout(CP.focusT);p.hidden=!on; f.setAttribute("aria-expanded",String(on)); f.hidden=on; if(on){ $("cp-badge").hidden=true; if(!CP.log.length) cpPush("a",T("cp.hello",{n:fname()})+" "+nextStepText()); cpQuick(); cpDraw(); if(focusQuestion!==false)CP.focusT=setTimeout(function(){var q=$("cp-q"); if(q) q.focus()},30); } else { document.body.classList.remove("typing"); f.focus(); } }
 function cpPush(who,text,meta,extra){ var m={who:who,text:text,meta:meta||""}; if(extra) Object.keys(extra).forEach(function(k){m[k]=extra[k]}); CP.log.push(m); if(CP.log.length>40) CP.log.shift(); cpDraw();
-  if(VG&&VG.await&&who==="a"&&text&&!m.typing){ VG.await=false; vgSay(text); } }
+  if(VG&&VG.await&&who==="a"&&text&&!m.typing&&!m.quick){ VG.await=false; vgSay(text); }
+  else if(CP.speak&&who==="a"&&text&&!m.typing&&!m.quick&&SPEECH_OK){ CP.speak=false; stopSpeech(); try{ speakNow(speechScrub(text),/[ऀ-ॿ]/.test(text)?"hi-IN":cpVoice(),function(){}); }catch(e){} } }
+/* The Copilot's answer language: Hindi when the voice is set to Hindi, the app is in Hindi, or the question is in Hindi or Hinglish. */
+function cpVoice(){ var g=$("guide-lang"); return g&&g.value?g.value:(LANG==="hi"?"hi-IN":"en-IN"); }
+function cpLang(q){ if(/[ऀ-ॿ]/.test(q)||cpVoice()==="hi-IN"||LANG==="hi") return "hi";
+  return /(kya|kaise|kaun|kab|kyun|kyon|mera|meri|mujhe|hai|hain|karna|karu|karoon|chahiye|batao|bataiye|kitna|kitne|nahi|haan)/i.test(q)?"hi":"en"; }
 function cpShort(s){ s=String(s); return s.length>52?s.slice(0,51)+"…":s; }
 function cpDraw(){ var l=$("cp-log"); if(!l) return; l.setAttribute("aria-busy",CP.busy?"true":"false");
   l.innerHTML=CP.log.map(function(m,i){
@@ -3843,12 +3895,14 @@ function cpAsk(q,isRetry){
   if(!isRetry) cpPush("u",q); var hits=retrieve(q+" "+(S.step===1?"document photo upload":""),5),ctx=copilotContext();
   var lg=CP.log.filter(function(m){return (m.who==="u"||m.who==="a")&&!m.typing&&!m.offline}); lg.pop();
   var hist=lg.slice(-6).map(function(m){return {role:m.who==="u"?"user":"assistant",text:m.text}});
-  function offline(reason,retry){ var t=intentAnswer(q)||(hits.length?"From the "+hits[0].cite+": "+hits[0].text.replace(/[|#*`>]/g," ").replace(/\s+/g," ").slice(0,420)+"…":"I couldn't find that in the rulebook. "+nextStepText());
+  function offline(reason,retry){ var t=(cpLang(q)==="en"?intentAnswer(q):null)||(hits.length?"From the "+hits[0].cite+": "+hits[0].text.replace(/[|#*`>]/g," ").replace(/\s+/g," ").slice(0,420)+"…":"I couldn't find that in the rulebook. "+nextStepText());
     cpPush("a",t,reason||T("cp.err.net"),{sources:hits.slice(0,3).map(function(h){return h.cite}),offline:true,retry:retry?true:false,q:q}); }
   if(typeof fetch!=="function") return offline();
-  CP.busy=true; cpPush("a","",null,{typing:true}); var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},30000);
-  function done(){ CP.log=CP.log.filter(function(m){return !m.typing}); }
-  Promise.resolve(ACCOUNT&&CONS.sync?syncProgress():null).then(function(){return fetch(COPILOT_URL+"/api/assistant",{method:"POST",credentials:'include',headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,history:hist,context:ctx,lang:LANG}),signal:ctl?ctl.signal:undefined})})
+  var ql=cpLang(q),quick=ql==="en"?intentAnswer(q):null;
+  CP.busy=true; if(quick) cpPush("a",quick,"Quick answer · the full AI answer is on its way…",{quick:true,sources:hits.slice(0,2).map(function(h){return h.cite})});
+  cpPush("a","",null,{typing:true}); var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},25000);
+  function done(){ CP.log=CP.log.filter(function(m){return !m.typing&&!m.quick}); }
+  Promise.resolve(ACCOUNT&&CONS.sync?syncProgress():null).then(function(){return fetch(COPILOT_URL+"/api/assistant",{method:"POST",credentials:'include',headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,history:hist,context:ctx,lang:ql}),signal:ctl?ctl.signal:undefined})})
    .then(function(r){ if(r.ok) return r.json(); return r.json().catch(function(){return {}}).then(function(b){ var e=new Error("http"); e.status=r.status; e.code=b&&b.error; throw e; }); })
    .then(function(o){ done(); var ans=String(o.answer||"");
       if(/\b(fraud|fake|forged|tamper)/i.test(ans)||/\byou (are|have been) (approved|rejected)\b/i.test(ans)) ans="I can't say how your application will be decided; the verification checks and our team do that. "+nextStepText(); /* client-side guardrail */
@@ -4760,7 +4814,7 @@ function voiceListen(lang,btn,onText,onFail){
 }
 $('guide-mic').hidden=!Recognition;
 $('guide-mic').addEventListener('click',function(){
-  var on=voiceListen($('guide-lang').value,$('guide-mic'),function(tx){$('cp-q').value=tx;$('guide-status').textContent='Review the recognised question, then press Send.'},function(){$('guide-status').textContent='Voice input is unavailable or permission was declined. Please type your question.'});
+  var on=voiceListen($('guide-lang').value,$('guide-mic'),function(tx){CP.speak=true;$('guide-status').textContent=($('guide-lang').value==='hi-IN'?'आपका सवाल: ':'You asked: ')+tx;cpAsk(tx)},function(){$('guide-status').textContent='Voice input is unavailable or permission was declined. Please type your question.'});
   if(on) $('guide-status').textContent='Listening. Press Stop voice to cancel.';
 });
 $('guide-stop').addEventListener('click',function(){stopSpeech();if(recognition)recognition.abort();$('guide-status').textContent='Voice stopped.'});
