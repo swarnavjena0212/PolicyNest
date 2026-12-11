@@ -791,6 +791,59 @@ body.landing .bnav,body.landing .navscrim,body.landing .mprog{display:none!impor
 /* ===== Landing page (public, signed-out) and auth dialogs (lane P3b) ===== */
 body.staff #tb-ref,body.staff #tb-status,body.staff #savestate,body.staff .cp-fab,body.staff #cp{display:none!important}
 body.landing .shell,body.landing .cp-fab,body.landing #cp,body.landing #focusbar,body.landing #vgbar,body.landing #fs-banner,body.landing #skip-g{display:none!important}
+/* Landing v2: one headline, one choice, three promises, a six-step path. */
+.lp2{padding-block:clamp(24px,6vw,64px) 8px;gap:clamp(20px,4vw,48px)}
+.lp2 .lp-kicker{display:inline-block;background:var(--brand-soft);color:var(--ink);font-weight:700;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.lp2 h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.05;letter-spacing:-.03em}
+.lp2 .lead{font-size:clamp(1.02rem,1.6vw,1.18rem);color:var(--muted);max-width:44ch;margin-top:14px}
+.lp-points{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.lp-points li{display:flex;align-items:center;gap:14px;font-size:clamp(1.02rem,1.6vw,1.15rem);font-weight:600;color:var(--ink)}
+.lp-pi{width:42px;height:42px;flex:none;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.lp-pi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lp-facts{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,max-content);gap:10px}
+@media (max-width:520px){.lp-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lp-facts li{padding:8px 10px;font-size:.78rem}}
+body.landing #dp-toggle{display:none}
+.lp-facts li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.88rem;color:var(--muted);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.lp-facts b{display:block;font-family:var(--display);font-size:1.15rem;color:var(--ink)}
+.lp-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 60px -20px rgba(200,80,26,.35),0 2px 10px rgba(0,0,0,.05);position:relative;overflow:hidden}
+.lp-card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--brand),var(--accent))}
+.lp-card h2{font-size:1.35rem}
+.lp-opt{display:flex;flex-direction:column;gap:6px}
+.lp-opt .btn{min-height:52px;width:100%;font-size:1.02rem;border-radius:16px}
+.lp-ghost{background:var(--sunken)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.lp-demo .lp-ghost{border-style:dashed!important;border-color:var(--brand)!important}
+.lp-link{align-self:center;background:none;border:0;color:var(--muted);font:inherit;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px;min-height:44px}
+.lp-link:hover{color:var(--ink)}
+.lp-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-block:8px}
+.lp-w{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.lp-wi{width:46px;height:46px;border-radius:14px;background:var(--brand-soft);display:grid;place-items:center;font-size:1.35rem;margin-bottom:6px}
+.lp-w b{font-family:var(--display);font-size:1.05rem}
+.lp-w span:last-child{color:var(--muted);font-size:.92rem}
+.lp-path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.lp-path li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative}
+.lp-path .n{width:40px;height:40px;border-radius:50%;background:var(--surface);border:2px solid var(--brand);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:700;z-index:1}
+.lp-path li:first-child .n{background:var(--brand);color:#141414}
+.lp-path li:last-child .n{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.lp-path li:not(:last-child)::after{content:"";position:absolute;top:20px;left:calc(50% + 24px);right:calc(-50% + 24px);height:2px;background:linear-gradient(90deg,var(--brand),var(--line))}
+.lp-path b{font-family:var(--display);font-size:.92rem}
+.lp-dart{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.lp-dart li{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.lp-dart b{font-family:var(--display);font-size:.9rem;line-height:1.25}
+.lpd{position:relative;width:100%;aspect-ratio:16/11;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 10px 28px -14px rgba(0,0,0,.25);overflow:hidden;animation:lpdFloat 3.2s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -0.5s)}
+.lpd svg{width:100%;height:100%;display:block}
+.lpd-scan{position:absolute;left:8px;right:8px;top:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--brand),transparent);box-shadow:0 0 12px var(--brand);animation:lpdScan 2.8s ease-in-out infinite;animation-delay:calc(var(--i) * 0.35s)}
+.lpd-ok{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800;opacity:0;animation:lpdOk 2.8s ease-in-out infinite;animation-delay:calc(var(--i) * 0.35s)}
+@keyframes lpdFloat{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+@keyframes lpdScan{0%{top:6%;opacity:0}10%{opacity:1}55%{top:90%;opacity:1}65%,100%{top:90%;opacity:0}}
+@keyframes lpdOk{0%,55%{opacity:0;transform:scale(.4)}65%,92%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.lpd,.lpd-scan{animation:none}.lpd-scan{display:none}.lpd-ok{animation:none;opacity:1}}
+@media (max-width:900px){.lp-dart{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.lp-dart{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lp-trust{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:8px}
+.lp-trust li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:.92rem}
+.lp-trust li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;font-size:.78rem;font-weight:800}
+.lp-fic{padding-block:4px}
+@media (max-width:800px){.lp-why{grid-template-columns:minmax(0,1fr)}.lp-path{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.lp-path li:nth-child(3)::after{display:none}}
 .landing{min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
 .landing[hidden]{display:none}
 .lp-in{max-width:1080px;margin:0 auto;width:100%;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -816,7 +869,7 @@ html[data-theme="dark"] .lp-actions .btn:not(.pri){background:rgba(255,255,255,.
 .dp-card b{font-family:var(--display);font-size:1.1rem}
 .dp-card:hover,.dp-card:focus-visible{border-style:solid;transform:translateY(-2px)}
 @media (max-width:640px){.dp-grid{grid-template-columns:1fr}}
-#dp-float{position:fixed;left:16px;bottom:16px;z-index:9000;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#dp-float{position:fixed;left:16px;bottom:72px;z-index:9000;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 #dp-toggle{background:var(--brand);color:#141414;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #dp-pop{background:var(--surface);color:var(--ink);border:2px solid var(--brand);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;width:min(320px,calc(100vw - 32px));box-shadow:0 12px 32px rgba(0,0,0,.25)}
 #dp-pop[hidden]{display:none}
@@ -1794,8 +1847,8 @@ en:{
  "lp.skip":"Skip to content",
  "lp.tag":"POSP agent onboarding",
  "lp.lang":"Language",
- "lp.h1":"Become a certified insurance agent (POSP), one step at a time",
- "lp.lead":"PolicyNest is an online onboarding portal for people who want to become a certified Point of Sales Person (POSP) insurance agent.",
+ "lp.h1":"Become a certified insurance agent (POSP)",
+ "lp.lead":"Apply from your phone, get your documents checked in seconds, and start selling insurance.",
  "lp.start":"Get started",
  "lp.signin":"Sign in",
  "lp.create":"Create account",
@@ -1904,8 +1957,8 @@ hi:{
  "lp.skip":"सामग्री पर जाएँ",
  "lp.tag":"POSP एजेंट ऑनबोर्डिंग",
  "lp.lang":"भाषा",
- "lp.h1":"प्रमाणित बीमा एजेंट (POSP) बनें, एक-एक कदम में",
- "lp.lead":"PolicyNest एक ऑनलाइन ऑनबोर्डिंग पोर्टल है, जो प्रमाणित पॉइंट ऑफ़ सेल्स पर्सन (POSP) बीमा एजेंट बनना चाहने वालों के लिए है।",
+ "lp.h1":"प्रमाणित बीमा एजेंट (POSP) बनें",
+ "lp.lead":"फ़ोन से आवेदन करें, सेकंडों में दस्तावेज़ों की जाँच पाएँ, और बीमा बेचना शुरू करें।",
  "lp.start":"शुरू करें",
  "lp.signin":"साइन इन करें",
  "lp.create":"खाता बनाएँ",
@@ -2326,20 +2379,45 @@ function lpChrome(){
   var lg=$("lp-lang"); if(lg){ lg.setAttribute("aria-label",T("lp.lang")); Array.prototype.forEach.call(lg.querySelectorAll("[data-ulang]"),function(b){ b.setAttribute("aria-pressed",String(b.getAttribute("data-ulang")===LANG)); }); }
   setHtml($("lp-foot"),'<p>'+TE("foot.prod")+'</p>');
 }
+/* Landing: simple illustrations of each document (generic drawings, no real numbers or emblems). */
+var DOC_ART=(function(){
+  function sv(inner,label){ return '<svg viewBox="0 0 160 110" role="img" aria-label="'+label+'">'+inner+'</svg>'; }
+  var line=function(x,y,w,c){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="6" rx="3" fill="'+(c||"#c9cfda")+'"/>'; };
+  var face=function(x,y,s,bg){ return '<rect x="'+x+'" y="'+y+'" width="'+s+'" height="'+(s*1.2)+'" rx="6" fill="'+bg+'"/><circle cx="'+(x+s/2)+'" cy="'+(y+s*0.45)+'" r="'+(s*0.2)+'" fill="#8a6a55"/><path d="M'+(x+s*0.18)+' '+(y+s*1.2)+' Q'+(x+s/2)+' '+(y+s*0.68)+' '+(x+s*0.82)+' '+(y+s*1.2)+' Z" fill="#8a6a55"/>'; };
+  return {
+    PAN: sv('<rect x="6" y="10" width="148" height="92" rx="12" fill="#e8f1ff" stroke="#8ec5ff" stroke-width="2"/><rect x="6" y="10" width="148" height="20" rx="12" fill="#8ec5ff"/><rect x="6" y="22" width="148" height="8" fill="#8ec5ff"/>'+line(16,16,60,"#ffffff")+face(16,40,34,"#cfe2ff")+line(60,42,80)+line(60,56,64)+line(60,70,72,"#1f3b63")+line(60,84,40),"PAN card"),
+    AADHAAR_FRONT: sv('<rect x="6" y="10" width="148" height="92" rx="12" fill="#fff6ec" stroke="#ffb36b" stroke-width="2"/><rect x="6" y="10" width="148" height="10" rx="5" fill="#ff8a3d"/><rect x="6" y="94" width="148" height="8" rx="4" fill="#5fb37a"/>'+face(16,32,34,"#ffe6cc")+line(60,34,80)+line(60,48,60)+line(60,62,70)+line(60,78,84,"#2b2b2b"),"Aadhaar front"),
+    AADHAAR_BACK: sv('<rect x="6" y="10" width="148" height="92" rx="12" fill="#fff6ec" stroke="#ffb36b" stroke-width="2"/><rect x="6" y="10" width="148" height="10" rx="5" fill="#ff8a3d"/>'+line(16,30,90)+line(16,44,80)+line(16,58,96)+line(16,72,60)+'<g fill="#2b2b2b"><rect x="116" y="30" width="30" height="30" rx="3" fill="#ffffff" stroke="#2b2b2b" stroke-width="2"/><rect x="121" y="35" width="7" height="7"/><rect x="134" y="35" width="7" height="7"/><rect x="121" y="48" width="7" height="7"/><rect x="132" y="46" width="4" height="4"/><rect x="138" y="51" width="4" height="4"/></g>'+line(16,88,128,"#5fb37a"),"Aadhaar back"),
+    CLASS10: sv('<rect x="22" y="4" width="116" height="104" rx="8" fill="#fbfde9" stroke="#c4dd4a" stroke-width="2"/>'+line(40,14,80,"#6b7d1a")+line(52,26,56)+'<g stroke="#d7e3a0" stroke-width="2"><line x1="32" y1="40" x2="128" y2="40"/><line x1="32" y1="52" x2="128" y2="52"/><line x1="32" y1="64" x2="128" y2="64"/><line x1="32" y1="76" x2="128" y2="76"/><line x1="96" y1="36" x2="96" y2="80"/></g>'+line(34,43,50)+line(34,55,44)+line(34,67,54)+line(102,43,20,"#3d4a10")+line(102,55,20,"#3d4a10")+line(102,67,20,"#3d4a10")+'<circle cx="114" cy="94" r="10" fill="none" stroke="#ff6b1a" stroke-width="3"/><circle cx="114" cy="94" r="4" fill="#ff6b1a"/>',"Class 10 marksheet"),
+    BANK: sv('<rect x="4" y="22" width="152" height="70" rx="8" fill="#eef4ff" stroke="#8ea6ff" stroke-width="2"/><g stroke="#ff5a5a" stroke-width="3"><line x1="40" y1="28" x2="58" y2="86"/><line x1="50" y1="28" x2="68" y2="86"/></g>'+line(14,30,40,"#3550a8")+line(84,32,60)+line(14,50,110)+'<rect x="118" y="46" width="30" height="14" rx="3" fill="#ffffff" stroke="#8ea6ff" stroke-width="2"/><text x="122" y="57" font-size="11" font-family="sans-serif" fill="#3550a8">₹</text>'+line(14,70,70)+line(96,72,50,"#2b2b2b"),"Cancelled cheque"),
+    SELFIE: sv('<rect x="48" y="2" width="64" height="106" rx="12" fill="#1f2430"/><rect x="53" y="10" width="54" height="88" rx="6" fill="#fff1d6"/><circle cx="80" cy="44" r="15" fill="#c68a5e"/><path d="M58 98 Q80 62 102 98 Z" fill="#ffb547"/><path d="M65 38 Q80 20 95 38 Q88 30 80 31 Q72 30 65 38 Z" fill="#2b2b2b"/><circle cx="75" cy="45" r="2" fill="#2b2b2b"/><circle cx="85" cy="45" r="2" fill="#2b2b2b"/><path d="M74 51 Q80 56 86 51" fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/><g stroke="#ff6b1a" stroke-width="3" fill="none"><path d="M57 16 v-0 h0"/><path d="M58 22 V14 H66"/><path d="M102 22 V14 H94"/><path d="M58 70 V78 H66"/><path d="M102 70 V78 H94"/></g>',"Selfie")
+  };
+})();
 function renderWelcome(){
   lpChrome();
+  var hi=LANG==="hi"; function L(en,h){ return hi?h:en; }
   var docs=DOCS.map(function(d){return T("doc."+d.k)});
-  var h='<section class="lp-in lp-hero" aria-labelledby="lp-h1"><div><h1 id="lp-h1">'+TE("lp.h1")+'</h1><p class="lead">'+TE("lp.lead")+'</p></div>'+
-    '<section class="box hot lp-start" aria-labelledby="lp-start-h"><h2 id="lp-start-h">'+TE("lp.start")+'</h2><div class="lp-actions">'+
-    '<button class="btn pri" type="button" data-act="auth-open" data-mode="login">'+TE("lp.signin")+'</button>'+
-    '<button class="btn" type="button" data-act="auth-open" data-mode="register">'+TE("lp.create")+'</button>'+
-    '<button class="btn" type="button" data-act="auth-open" data-mode="recover">'+TE("lp.recover")+'</button></div></section></section>';
-  h+='<section class="lp-in lp-sec" aria-labelledby="lp-about-h"><h2 id="lp-about-h">'+TE("lp.about.h")+'</h2><div class="box"><p>'+TE("lp.about.b1")+'</p><p>'+TE("lp.about.b2")+'</p><p class="small muted">'+TE("lp.fiction")+'</p></div></section>';
-  h+='<section class="lp-in lp-sec" aria-labelledby="lp-how-h"><h2 id="lp-how-h">'+TE("lp.how.h")+'</h2><p class="small muted">'+TE("lp.how.sub")+'</p><ol class="lp-steps">'+STAGES.map(function(sd,i){
-    return '<li><span class="n" aria-hidden="true">'+(i+1)+'</span><b>'+TE(sd.nameKey)+'</b><span class="small">'+TE("lp.s."+i)+'</span></li>';}).join("")+'</ol></section>';
-  h+='<div class="lp-in lp-two"><section class="box" aria-labelledby="lp-need-h"><h2 id="lp-need-h">'+TE("lp.need.h")+'</h2><p class="small">'+TE("lp.need.b",{docs:docs.join(T("ui.list_sep"))})+'</p><ul class="lp-docs">'+docs.map(function(d){return '<li>'+esc(d)+'</li>'}).join("")+'</ul><p class="small muted">'+TE("trust.1.b2")+'</p></section>'+
-    '<section class="box" aria-labelledby="lp-prot-h"><h2 id="lp-prot-h">'+TE("lp.protect.h")+'</h2><ul class="small">'+["1","2","3","4","6","7"].map(function(i){return '<li>'+TE("trust.3.b"+i)+'</li>'}).join("")+'</ul>'+
-    '<details class="dd"><summary>'+TE("trust.2.h")+'</summary><div class="ddb"><p>'+TE("trust.2.b1")+'</p><p>'+TE("trust.2.b2")+'</p></div></details></section></div>';
+  /* Hero: one headline, one line, one clear choice. */
+  var h='<section class="lp-in lp-hero lp2" aria-labelledby="lp-h1"><div class="lp-copy"><h1 id="lp-h1">'+TE("lp.h1")+'</h1><ul class="lp-points">'+[['<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg>',L("Apply from your phone","फ़ोन से आवेदन करें")],['<svg viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6l1-8z"/></svg>',L("Documents checked in seconds","सेकंडों में दस्तावेज़ों की जाँच")],['<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M9 14l-1.5 7L12 19l4.5 2L15 14"/></svg>',L("Start selling insurance","बीमा बेचना शुरू करें")]].map(function(x){return '<li><span class="lp-pi" aria-hidden="true">'+x[0]+'</span>'+x[1]+'</li>'}).join("")+'</ul>'+
+    '<ul class="lp-facts"><li><b>~30</b> '+L("min to apply","मिनट में आवेदन")+'</li><li><b>6</b> '+L("documents","दस्तावेज़")+'</li><li><b>EN · हिं</b> '+L("English or Hindi","अंग्रेज़ी या हिंदी")+'</li></ul></div>'+
+    '<section class="lp-card" aria-labelledby="lp-start-h"><h2 id="lp-start-h">'+TE("lp.start")+'</h2>'+
+      '<div class="lp-opt"><span class="small muted">'+L("New here?","पहली बार?")+'</span><button class="btn pri" type="button" data-act="auth-open" data-mode="register">'+TE("lp.create")+' →</button></div>'+
+      '<div class="lp-opt"><span class="small muted">'+L("Already applied?","पहले से आवेदन किया है?")+'</span><button class="btn lp-ghost" type="button" data-act="auth-open" data-mode="login">'+TE("lp.signin")+'</button></div>'+
+      /*DEMO:START*/'<div class="lp-opt lp-demo"><span class="small muted">'+L("Just looking?","बस देखना है?")+'</span><button class="btn lp-ghost" type="button" data-act="dp-toggle">'+L("Try the demo, no sign-in","डेमो आज़माएँ, साइन-इन नहीं")+'</button></div>'+/*DEMO:END*/
+      '<button class="lp-link" type="button" data-act="auth-open" data-mode="recover">'+TE("lp.recover")+'</button></section></section>';
+  /* Three short promises instead of paragraphs. */
+  var why=[["📱",L("Apply on your phone","फ़ोन पर आवेदन"),L("Six documents, one at a time.","छह दस्तावेज़, एक-एक करके।")],
+           ["⚡",L("Checked in seconds","सेकंडों में जाँच"),L("Read on your device, never stored.","आपके डिवाइस पर पढ़े जाते हैं, सेव नहीं होते।")],
+           ["✉️",L("One message to fix","सुधार के लिए एक संदेश"),L("Everything to fix, together.","जो भी ठीक करना है, सब एक साथ।")]];
+  h+='<section class="lp-in lp-why" aria-label="'+L("Why PolicyNest","PolicyNest क्यों")+'">'+why.map(function(w){return '<div class="lp-w"><span class="lp-wi" aria-hidden="true">'+w[0]+'</span><b>'+w[1]+'</b><span>'+w[2]+'</span></div>'}).join("")+'</section>';
+  /* The journey as a single line of six steps. */
+  h+='<section class="lp-in lp-sec" aria-labelledby="lp-how-h"><h2 id="lp-how-h">'+TE("lp.how.h")+'</h2><ol class="lp-path">'+STAGES.map(function(sd,i){
+    return '<li><span class="n" aria-hidden="true">'+(i+1)+'</span><b>'+TE(sd.nameKey)+'</b></li>';}).join("")+'</ol><p class="small muted">'+TE("lp.how.sub")+'</p></section>';
+  /* What you need, and trust details on demand. */
+  h+='<section class="lp-in lp-sec" aria-labelledby="lp-need-h"><h2 id="lp-need-h">'+TE("lp.need.h")+'</h2><ul class="lp-dart">'+DOCS.map(function(d,i){return '<li style="--i:'+i+'"><div class="lpd">'+(DOC_ART[d.k]||'')+'<span class="lpd-scan" aria-hidden="true"></span><span class="lpd-ok" aria-hidden="true">✓</span></div><b>'+esc(T("doc."+d.k))+'</b></li>'}).join("")+'</ul></section>'+
+    '<div class="lp-in"><section class="box" aria-labelledby="lp-prot-h"><h2 id="lp-prot-h">'+TE("lp.protect.h")+'</h2><ul class="lp-trust"><li>'+L("Photos stay on your phone","फ़ोटो आपके फ़ोन पर ही रहती हैं")+'</li><li>'+L("Only the last 4 digits of any ID are kept","किसी भी ID के सिर्फ़ आख़िरी 4 अंक रखे जाते हैं")+'</li><li>'+L("A person decides every hard case","हर कठिन मामले का फ़ैसला एक व्यक्ति करता है")+'</li></ul>'+
+    '<details class="dd"><summary>'+L("Read the full details","पूरी जानकारी पढ़ें")+'</summary><div class="ddb"><ul class="small">'+["1","2","3","4","6","7"].map(function(i){return '<li>'+TE("trust.3.b"+i)+'</li>'}).join("")+'</ul><p>'+TE("trust.2.b1")+'</p><p>'+TE("trust.2.b2")+'</p></div></details></section></div>';
+  h+='<p class="lp-in small muted lp-fic">'+TE("lp.fiction")+'</p>';
   /*DEMO:START*/h+='<section class="lp-in lp-sec demo-prof" aria-labelledby="lp-demo-h"><h2 id="lp-demo-h">Demo profiles</h2><p class="small muted">Skip sign-in and jump into the journey with a synthetic applicant (Rahul Kumar Sharma). Nothing here is a real person.</p><div class="dp-grid">'+
     '<button class="dp-card" type="button" data-act="demo-prof" data-prof="fresh"><b>1 · Start fresh</b><span>Begin a new application with the sample details filled in. The 30-minute timer starts.</span></button>'+
     '<button class="dp-card" type="button" data-act="demo-prof" data-prof="verified"><b>2 · Documents verified</b><span>Rahul is at step 3: all six documents uploaded and verified. Start training, take the exam, get certified.</span></button>'+
@@ -3662,7 +3740,7 @@ function demoProfile(p){
 function dpPop(open){ var pp=$("dp-pop"),tb=$("dp-toggle"); if(!pp) return; pp.hidden=!open; if(tb) tb.setAttribute("aria-expanded",open?"true":"false"); }
 /* The switcher opens by itself on the landing page so visitors see it without scrolling. */
 (function(){ var fl=$("dp-float"); if(fl) document.body.appendChild(fl); })(); /* outside the app shell, which is hidden on the landing page */
-setTimeout(function(){ dpPop(document.body.classList.contains("landing")||VIEW==="welcome"); },900);
+/* The landing page offers the demo in its own card, so the switcher starts closed. */
 function demoTrain(){
   var todo=[]; S.mods.forEach(function(m,i){ if(!m) todo.push(i); });
   todo.forEach(function(i,n){ setTimeout(function(){ if(S.step!==3||S.mods[i]) return; var b=document.querySelector('[data-mod="'+i+'"]'); if(b) b.click(); }, 450*(n+1)); });
