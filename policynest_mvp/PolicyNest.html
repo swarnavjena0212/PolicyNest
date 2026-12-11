@@ -654,6 +654,52 @@ label:has(+ input[type=file]:focus-visible){outline:3px solid var(--ink);outline
 .dtop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
 .lbl{font-weight:700;color:var(--muted)}
 .box.hot .lbl{color:rgba(20,20,20,.88)}
+.ddocs{display:flex;flex-direction:column;gap:14px}
+.ddcount{font-family:var(--display);font-size:.95rem;color:var(--muted);background:var(--sunken);padding:4px 12px;border-radius:999px}
+.ddcount b{font-size:1.15rem;color:var(--ink)}
+.ddcount.full{background:var(--ok-soft);color:var(--ok)}.ddcount.full b{color:var(--ok)}
+.ddgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ddt{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.ddt-art{position:relative;width:100%;aspect-ratio:16/11;border-radius:14px;padding:8px;background:var(--surface);border:1.5px solid var(--line);transition:filter .3s,opacity .3s}
+.ddt-art svg{width:100%;height:100%;display:block}
+.ddt-n{font-size:.78rem;font-weight:700;line-height:1.2}
+.ddt.missing .ddt-art{border-style:dashed;background:var(--sunken);filter:grayscale(1);opacity:.55}
+.ddt.missing .ddt-n{color:var(--muted)}
+.ddt.processing .ddt-art{animation:ddPulse 1.2s ease-in-out infinite alternate}
+.ddt.action .ddt-art{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-soft)}
+.ddt.verified .ddt-art{border-color:var(--ok)}
+.ddb-ok,.ddb-fix,.ddb-add{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.ddb-ok{background:var(--ok);color:#fff}
+.ddb-fix{background:var(--bad);color:#fff}
+.ddb-add{background:var(--ink);color:var(--surface);opacity:1;filter:none}
+.ddt.missing .ddb-add{opacity:1}
+.ddfix{display:flex;align-items:center;gap:8px;color:var(--bad-ink);font-weight:700;font-size:.88rem;margin:0}
+.ddfix svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ddocs>.btn{align-self:flex-start}
+@keyframes ddPulse{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ddt.processing .ddt-art{animation:none}}
+.dstatus .bh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wmap{position:relative;padding:34px 0 4px}
+.wmap ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.wtrack{position:absolute;top:56px;left:8.33%;right:8.33%;height:4px;border-radius:4px;background:var(--line)}
+.wtrack i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--brand),var(--accent));animation:wmGrow 1.1s .2s ease-out both}
+.wmap li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;position:relative;min-width:0}
+.wic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sunken);border:2px solid var(--line);color:var(--muted);z-index:1}
+.wic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wmap li.done .wic{background:var(--brand);border-color:var(--brand);color:#141414}
+.wmap li.now .wic{background:var(--ink);border-color:var(--ink);color:var(--surface);animation:wmPulse 1.8s ease-in-out infinite}
+.wlb{font-size:.74rem;font-weight:600;color:var(--muted);line-height:1.2;overflow-wrap:anywhere}
+.wmap li.now .wlb{color:var(--ink);font-weight:800}
+.wmap li.done .wlb{color:var(--ink)}
+.wpin{position:absolute;bottom:calc(100% - 2px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--brand);color:#141414;font-size:.7rem;font-weight:800;padding:4px 9px;border-radius:999px;animation:wmBob 1.6s ease-in-out infinite;z-index:2}
+.wpin::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--brand)}
+.wsub{margin-top:8px;text-align:center}
+.wnext{display:flex;flex-direction:column;gap:4px;margin-top:6px;padding:12px 14px;border-radius:14px;background:var(--sunken)}
+@keyframes wmGrow{from{width:0}}
+@keyframes wmPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,26,.45)}50%{box-shadow:0 0 0 9px rgba(255,107,26,0)}}
+@keyframes wmBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-4px)}}
+@media (prefers-reduced-motion:reduce){.wtrack i,.wmap li.now .wic,.wpin{animation:none}}
+@media (max-width:520px){.wic{width:36px;height:36px}.wic svg{width:18px;height:18px}.wtrack{top:52px}.wlb{font-size:.66rem}}
 .dstatus .big{font-size:1.02rem;font-weight:600}
 .actline{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.88rem}
 .actline.yes svg{color:var(--bad-ink)} .actline.no svg{color:var(--ok)}
@@ -1809,10 +1855,10 @@ en:{
  "nav.label":"Main navigation","nav.home":"Home","nav.application":"Application","nav.documents":"Documents","nav.training":"Training","nav.exam":"Exam","nav.certificate":"Certificate","nav.help":"Help","nav.review":"Review console","nav.evaluation":"Evaluation","nav.audit":"Audit trail","nav.staff":"Staff tools","nav.more":"Help",
  "ui.guest":"Guest","ui.there":"there","ui.hello":"Hello, {name}","ui.congrats":"Congratulations, {name}","ui.today":"Today","ui.view":"View","ui.dismiss":"Dismiss","ui.new":"New",
  "save.device":"Saved on this device, {time}","save.account":"Saved to your account, {time}","save.none":"Not saved yet","save.nodevice":"Not saved. Turn on saving on this device, or sign in.",
- "dash.where":"Where you are now","dash.action.yes":"Action needed from you","dash.action.no":"Nothing needed from you right now","dash.next":"What happens next","dash.eta":"When to expect a result","dash.eta.none":"After you submit, we’ll show your estimated decision time and keep you updated at every step.",
+ "dash.where":"Where you are now","wm.here":"You are here","wm.aria":"You are at step {n} of 6: {name}","dash.action.yes":"Action needed from you","dash.action.no":"Nothing needed from you right now","dash.next":"What happens next","dash.eta":"When to expect a result","dash.eta.none":"After you submit, we’ll show your estimated decision time and keep you updated at every step.",
  "dash.cta.label":"Your next step","dash.go":"Go to this step","av.role":"Role","dash.stepof":"Step {n} of {of}","dash.pageof":"Page {n} of {of}","dash.moduleof":"Module {n} of {of}","dash.wait":"We will update this page when something changes.","dash.wait.link":"See verification progress",
  "dash.journey":"Your journey","dash.journey.done":"Done","dash.journey.now":"You are here","dash.journey.todo":"Coming up","dash.form":"Details form: {done} of {of} pages complete","dash.journey.docs":"Documents verified: {n} of 6",
- "dash.docs":"Your documents","dash.docs.headline":"{n} of 6 verified","dash.docs.verified":"Verified","dash.docs.processing":"Being read","dash.docs.action":"Action required","dash.docs.missing":"Not added yet","dash.docs.note":"This counts your documents only. Your details form is shown separately in the journey above.","dash.docs.open":"Open documents",
+ "dash.docs":"Your documents","dd.add":"Add your documents","dd.addrest":"Add the rest","dd.fixnow":"Fix now","dd.fixline":"{n} to fix","dash.docs.headline":"{n} of 6 verified","dash.docs.verified":"Verified","dash.docs.processing":"Being read","dash.docs.action":"Action required","dash.docs.missing":"Not added yet","dash.docs.note":"This counts your documents only. Your details form is shown separately in the journey above.","dash.docs.open":"Open documents",
  "dash.updates":"Recent updates","dash.viewall":"View all","dash.updates.empty":"No updates yet. We will post here when something changes.","dash.updates.signin":"Sign in to see updates about your application.","dash.updates.error":"We could not load your updates right now.","dash.updates.loading":"Loading your updates…","dash.updates.retry":"Try again",
  "dash.saved":"Last saved","dash.signin.title":"Sign in to save your progress across devices","dash.signin.body":"Until you sign in, your application reference is saved only on this device.","dash.signin.btn":"Sign in or create account",
  "dd.checks":"How your documents are checked","dd.compliance":"View compliance details","dd.journey":"View full journey","dd.map":"View the checks, document by document","dd.history":"View application history",
@@ -1922,10 +1968,10 @@ hi:{
  "nav.label":"मुख्य नेविगेशन","nav.home":"होम","nav.application":"आवेदन","nav.documents":"दस्तावेज़","nav.training":"प्रशिक्षण","nav.exam":"परीक्षा","nav.certificate":"प्रमाणपत्र","nav.help":"सहायता","nav.review":"समीक्षा कंसोल","nav.evaluation":"मूल्यांकन","nav.audit":"ऑडिट ट्रेल","nav.staff":"स्टाफ़ के उपकरण","nav.more":"सहायता",
  "ui.guest":"अतिथि","ui.there":"जी","ui.hello":"नमस्ते, {name}","ui.congrats":"बधाई हो, {name}","ui.today":"आज","ui.view":"देखें","ui.dismiss":"बंद करें","ui.new":"नया",
  "save.device":"इस डिवाइस पर सहेजा गया, {time}","save.account":"आपके खाते में सहेजा गया, {time}","save.none":"अभी तक सहेजा नहीं गया","save.nodevice":"सहेजा नहीं गया। इस डिवाइस पर सहेजना चालू करें, या साइन इन करें।",
- "dash.where":"आप अभी कहाँ हैं","dash.action.yes":"आपकी ओर से कार्रवाई चाहिए","dash.action.no":"अभी आपको कुछ नहीं करना है","dash.next":"आगे क्या होगा","dash.eta":"नतीजा कब तक मिलेगा","dash.eta.none":"आवेदन जमा करने के बाद हम अनुमानित निर्णय समय दिखाएँगे और हर चरण की जानकारी देते रहेंगे।",
+ "dash.where":"आप अभी कहाँ हैं","wm.here":"आप यहाँ हैं","wm.aria":"आप 6 में से चरण {n} पर हैं: {name}","dash.action.yes":"आपकी ओर से कार्रवाई चाहिए","dash.action.no":"अभी आपको कुछ नहीं करना है","dash.next":"आगे क्या होगा","dash.eta":"नतीजा कब तक मिलेगा","dash.eta.none":"आवेदन जमा करने के बाद हम अनुमानित निर्णय समय दिखाएँगे और हर चरण की जानकारी देते रहेंगे।",
  "dash.cta.label":"आपका अगला कदम","dash.go":"इस चरण पर जाएँ","av.role":"भूमिका","dash.stepof":"{of} में से चरण {n}","dash.pageof":"{of} में से पेज {n}","dash.moduleof":"{of} में से मॉड्यूल {n}","dash.wait":"कुछ बदलने पर हम यह पेज अपडेट करेंगे।","dash.wait.link":"सत्यापन की प्रगति देखें",
  "dash.journey":"आपकी यात्रा","dash.journey.done":"पूरा","dash.journey.now":"आप यहाँ हैं","dash.journey.todo":"आगे आने वाला","dash.form":"विवरण फ़ॉर्म: {of} में से {done} पेज पूरे","dash.journey.docs":"सत्यापित दस्तावेज़: 6 में से {n}",
- "dash.docs":"आपके दस्तावेज़","dash.docs.headline":"6 में से {n} सत्यापित","dash.docs.verified":"सत्यापित","dash.docs.processing":"पढ़ा जा रहा है","dash.docs.action":"कार्रवाई चाहिए","dash.docs.missing":"अभी जोड़ा नहीं","dash.docs.note":"यह सिर्फ़ आपके दस्तावेज़ गिनता है। विवरण फ़ॉर्म की प्रगति ऊपर यात्रा में अलग दिखती है।","dash.docs.open":"दस्तावेज़ खोलें",
+ "dash.docs":"आपके दस्तावेज़","dd.add":"दस्तावेज़ जोड़ें","dd.addrest":"बाकी जोड़ें","dd.fixnow":"अभी ठीक करें","dd.fixline":"{n} ठीक करने हैं","dash.docs.headline":"6 में से {n} सत्यापित","dash.docs.verified":"सत्यापित","dash.docs.processing":"पढ़ा जा रहा है","dash.docs.action":"कार्रवाई चाहिए","dash.docs.missing":"अभी जोड़ा नहीं","dash.docs.note":"यह सिर्फ़ आपके दस्तावेज़ गिनता है। विवरण फ़ॉर्म की प्रगति ऊपर यात्रा में अलग दिखती है।","dash.docs.open":"दस्तावेज़ खोलें",
  "dash.updates":"हाल के अपडेट","dash.viewall":"सभी देखें","dash.updates.empty":"अभी कोई अपडेट नहीं है। कुछ बदलने पर हम यहीं बताएँगे।","dash.updates.signin":"अपने आवेदन के अपडेट देखने के लिए साइन इन करें।","dash.updates.error":"अभी आपके अपडेट लोड नहीं हो सके।","dash.updates.loading":"आपके अपडेट लोड हो रहे हैं…","dash.updates.retry":"फिर से कोशिश करें",
  "dash.saved":"आख़िरी बार सहेजा गया","dash.signin.title":"सभी डिवाइस पर प्रगति सहेजने के लिए साइन इन करें","dash.signin.body":"साइन इन करने तक आपका आवेदन संदर्भ सिर्फ़ इसी डिवाइस पर सहेजा है।","dash.signin.btn":"साइन इन करें या खाता बनाएँ",
  "dd.checks":"आपके दस्तावेज़ों की जाँच कैसे होती है","dd.compliance":"अनुपालन का ब्योरा देखें","dd.journey":"पूरी यात्रा देखें","dd.map":"दस्तावेज़ के हिसाब से जाँचें देखें","dd.history":"आवेदन का इतिहास देखें",
@@ -2490,6 +2536,30 @@ function fullJourneyHtml(key,pm){
   var agent='<div class="agentline"><b>'+TE("dd.agent")+'</b> <span class="small">'+esc(dispName()||T("ui.guest"))+(S.f.city||S.f.state?" · "+esc((S.f.city||"")+(S.f.city&&S.f.state?", ":"")+(S.f.state||"")):"")+'</span><span class="mono small">'+(S.posp?TE("dd.agent.code",{code:S.posp}):TE("dd.agent.nocode"))+'</span></div>';
   return lines+agent;
 }
+/* Dashboard documents: six small pictures; the state is the tile's look (grey and dashed = to add, ticked = verified, red = fix). */
+function dashDocs(pm){
+  var n=pm.documents.verified,fix=pm.documents.actionKeys.length;
+  var tiles=M_DOC_KEYS.map(function(k){
+    var d=S.docs[k],st="missing";
+    if(d&&d.status==="reading") st="processing"; else if(d&&d.status==="ok") st=pm.documents.actionKeys.indexOf(k)>=0?"action":"verified";
+    var badge=st==="verified"?'<span class="ddb-ok" aria-hidden="true">✓</span>':st==="action"?'<span class="ddb-fix" aria-hidden="true">!</span>':st==="missing"?'<span class="ddb-add" aria-hidden="true">+</span>':'';
+    return '<li class="ddt '+st+'"><div class="ddt-art">'+(DOC_ART[k]||'')+badge+'</div><span class="ddt-n">'+TE("doc."+k)+'</span><span class="sr-only">'+TE("dash.docs."+st)+'</span></li>'; }).join("");
+  var cta=n===6&&!fix?'':'<a class="btn sm" href="#documents">'+TE(n===0?"dd.add":fix?"dd.fixnow":"dd.addrest")+' <span aria-hidden="true">→</span></a>';
+  return '<section class="box ddocs" aria-labelledby="dc-h"><div class="bh"><h2 id="dc-h">'+TE("dash.docs")+'</h2><span class="ddcount'+(n===6?' full':'')+'"><b>'+n+'</b>/6</span></div>'+
+    '<ul class="ddgrid">'+tiles+'</ul>'+(fix?'<p class="ddfix">'+svgi("alert")+'<span>'+TE("dd.fixline",{n:fix})+'</span></p>':'')+cta+'</section>';
+}
+/* Dashboard: a picture of the six stages with a "you are here" pin on the current one. */
+var WM_ICON=['<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>','<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>','<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>','<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>','<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>','<circle cx="12" cy="9" r="5.5"/><path d="M9 14l-1.5 7L12 19l4.5 2L15 14"/>'];
+function whereMap(pm,cert){
+  var cur=cert?5:Math.max(0,Math.min(5,Math.max(pm.journey.step|0,pm.journey.stagesDone|0))),pct=Math.round(cur/5*100);
+  var lis=STAGES.map(function(sd,i){
+    var s=i===cur?"now":(cert||i<cur)?"done":"todo";
+    if(cert&&i===5) s="now";
+    return '<li class="'+s+'"'+(s==="now"?' aria-current="step"':'')+'>'+(s==="now"?'<span class="wpin">'+TE(cert?"dash.journey.done":"wm.here")+'</span>':'')+
+      '<span class="wic"><svg viewBox="0 0 24 24" aria-hidden="true">'+(s==="done"?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':WM_ICON[i])+'</svg></span><span class="wlb">'+TE(sd.nameKey)+'</span></li>'; }).join("");
+  return '<div class="wmap"><div class="wtrack" aria-hidden="true"><i style="width:'+pct+'%"></i></div><ol aria-label="'+esc(T("wm.aria",{n:cur+1,name:T(STAGES[cur].nameKey)}))+'">'+lis+'</ol>'+
+    (pm.journey.step===0&&!cert&&pm.form.of?'<p class="small muted wsub">'+TE("dash.form",{done:pm.form.pagesDone,of:pm.form.of})+'</p>':'')+'</div>';
+}
 function renderDash(){
   var key=statusOf(S),st=APP_STATUS[key],pm=progressModel(S),na=nextAction(S),rp=resumePosition(S),cert=key==="certified";
   var pre=key==="not_started"||key==="draft"||key==="in_progress";
@@ -2497,20 +2567,13 @@ function renderDash(){
   var h='<div class="dash"><div class="dhello"><div><h1>'+esc(T(cert?"ui.congrats":"ui.hello",{name:greetName()}))+'</h1></div></div>';
   /* status and the one next action */
   var eta=st.timelineKey!=="none"?T(st.timelineKey):(pre?T("dash.eta.none"):"");
-  h+='<div class="dtop"><section class="box dstatus" aria-labelledby="ds-h"><p class="small lbl" id="ds-h">'+TE("dash.where")+'</p><div>'+stBadge(key)+'</div><p class="big">'+TE(st.descKey)+'</p>'+
-    '<p class="actline '+(st.needsAction?"yes":"no")+'">'+svgi(st.needsAction?"alert":"check")+'<span>'+TE(st.needsAction?"dash.action.yes":"dash.action.no")+'</span></p>'+
-    '<p class="small"><b>'+TE(st.nextEventKey)+'</b></p>'+(key==="not_started"?'<p class="small">'+TE("dash.start.support")+'</p>':'')+(eta?'<p class="small muted">'+esc(eta)+'</p>':'')+'</section>';
+  h+='<div class="dtop"><section class="box dstatus" aria-labelledby="ds-h"><div class="bh"><p class="small lbl" id="ds-h">'+TE("dash.where")+'</p></div>'+whereMap(pm,cert)+
+    '<p class="sr-only">'+TE(st.descKey)+'</p><div class="wnext"><p class="actline '+(st.needsAction?"yes":"no")+'">'+svgi(st.needsAction?"alert":"check")+'<span>'+TE(st.needsAction?"dash.action.yes":"dash.action.no")+'</span></p>'+
+    '<p class="small">'+TE(st.nextEventKey)+'</p></div>'+(eta&&!pre?'<p class="small muted">'+esc(eta)+'</p>':'')+'</section>';
   h+='<section class="box hot dnext" aria-labelledby="nx-h"><p class="small lbl">'+TE("dash.cta.label")+'</p><h2 id="nx-h">'+TE(na.labelKey,na.params)+'</h2><p class="dest">'+esc(destLine(rp))+'</p><p class="small">'+TE(na.descKey,na.descParams)+'</p>'+
     (na.cta?'<button class="btn pri" type="button" data-act="cta-go">'+TE(key==="not_started"?"dash.go.start":"dash.go")+' <span aria-hidden="true">→</span></button>':'<p class="small">'+TE("dash.wait")+'</p>'+(S.begun?'<button class="btn sm" type="button" data-act="cta-go">'+TE("dash.wait.link")+'</button>':''))+'</section></div>';
-  /* compact journey */
-  h+='<section class="box" aria-labelledby="jn-h"><h2 id="jn-h">'+TE("dash.journey")+'</h2><ol class="jny">'+STAGES.map(function(sd,i){
-    var s=i<pm.journey.stagesDone?"done":i===pm.journey.step?"now":"todo";
-    return '<li class="'+s+'"'+(s==="now"?' aria-current="step"':'')+'><span class="jc" aria-hidden="true">'+(s==="done"?"✓":(i+1))+'</span><span class="jl">'+TE(sd.nameKey)+'</span><span class="js">'+TE("dash.journey."+s)+'</span></li>';}).join("")+'</ol>'+
-    '<p class="small muted">'+TE("dash.form",{done:pm.form.pagesDone,of:pm.form.of})+'</p></section>';
   /* documents and updates */
-  h+='<div class="dgrid2"><section class="box" aria-labelledby="dc-h"><div class="bh"><h2 id="dc-h">'+TE("dash.docs")+'</h2><span class="chip '+(pm.documents.verified===6?"":"n")+'">'+TE("dash.docs.headline",{n:pm.documents.verified})+'</span></div>'+
-    '<div class="seg6" aria-hidden="true">'+M_DOC_KEYS.map(function(k){var d=S.docs[k];return '<i class="'+(d&&d.status==="ok"?(pm.documents.actionKeys.indexOf(k)>=0?"bad":"on"):d&&d.status==="reading"?"run":"")+'"></i>'}).join("")+'</div>'+
-    '<ul class="dsum">'+M_DOC_KEYS.map(function(k){return docRow(k,pm)}).join("")+'</ul><p class="small muted">'+TE("dash.docs.note")+'</p></section>'+
+  h+='<div class="dgrid2">'+dashDocs(pm)+
     '<section class="box" aria-labelledby="up-h"><div class="bh"><h2 id="up-h">'+TE("dash.updates")+'</h2>'+(ACCOUNT?'<button class="btn sm" type="button" data-view="notif">'+TE("dash.viewall")+'</button>':'')+'</div><div aria-live="polite">'+notifBody(3)+'</div></section></div>';
   var sv=saveInfo();
   h+='<p class="savedline small muted">'+svgi(sv.icon)+' <span>'+TE("dash.saved")+': '+esc(sv.text)+'</span></p>';
